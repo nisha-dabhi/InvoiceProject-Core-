@@ -1,0 +1,27 @@
+﻿using InvoiceProject.Services.Interfaces;
+using System.Security.Claims;
+
+public class CurrentUserService : ICurrentUserService
+{
+    private readonly IHttpContextAccessor _httpContextAccessor;
+
+    public CurrentUserService(IHttpContextAccessor httpContextAccessor)
+    {
+        _httpContextAccessor = httpContextAccessor;
+    }
+
+    public int GetCompId()
+    {
+        var compIdClaim = _httpContextAccessor.HttpContext?.User?.FindFirst("CompId")?.Value;
+
+        if (string.IsNullOrEmpty(compIdClaim))
+            return -1;
+
+        return int.Parse(compIdClaim);
+    }
+
+    public bool IsAuthenticated()
+    {
+        return _httpContextAccessor.HttpContext?.User?.Identity?.IsAuthenticated ?? false;
+    }
+}
