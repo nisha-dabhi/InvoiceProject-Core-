@@ -1,8 +1,8 @@
-﻿using InvoiceProject.Services.Interfaces;
+﻿using Interfaces.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
-using static InvoiceProject.DTO.SettingsDTO;
+using static Common.DTO.SettingsDTO;
 
 namespace InvoiceProject.Controllers
 {

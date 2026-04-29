@@ -1,16 +1,8 @@
-﻿using BCrypt.Net;
-using InvoiceProject.Data;
-using InvoiceProject.DTO;
-using InvoiceProject.Models;
-using InvoiceProject.Services.Interfaces;
+﻿using Common.DTO;
+using Common.ResponseDTO;
+using Interfaces.Services;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.IdentityModel.Tokens;
-using System.IdentityModel.Tokens.Jwt;
-using System.Security.Claims;
-using System.Text;
 
 namespace InvoiceProject.Controllers
 {
@@ -31,14 +23,10 @@ namespace InvoiceProject.Controllers
         public async Task<IActionResult> Login(LoginRequestDTO model)
         {
             var result = await _service.Login(model);
-
             if (result == null)
                 return Unauthorized(new { message = "Invalid email or password" });
-
             if (result.GetType().GetProperty("error") != null)
                 return BadRequest(result);
-
-            // return Ok(new { message = "Login successful", result });
             return Ok(result);
         }
 
@@ -47,10 +35,8 @@ namespace InvoiceProject.Controllers
         public async Task<IActionResult> Register(RegisterDTO model)
         {
             var result = await _service.Register(model);
-
             if (result.GetType().GetProperty("error") != null)
                 return BadRequest(result);
-
             return Ok(result);
         }
 
@@ -76,7 +62,6 @@ namespace InvoiceProject.Controllers
             return Ok();
         }
     }
-
 }
 
 

@@ -1,6 +1,8 @@
-﻿using InvoiceProject.Data;
-using InvoiceProject.Models;
-using InvoiceProject.Services.Interfaces;
+﻿using Common.DTO;
+using Common.ResponseDTO;
+using Database.Data;
+using Database.Models;
+using Interfaces.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -18,7 +20,7 @@ namespace InvoiceProject.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Bill>>> GetAll()
+        public async Task<ActionResult<IEnumerable<BillResponseDTO>>> GetAll()
         {
             return Ok(await _service.GetAll());
         }
@@ -39,20 +41,20 @@ namespace InvoiceProject.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult> Create(Bill model)
+        public async Task<ActionResult> Create(BillRequestDTO model)
         {
             var data = await _service.Create(model);
             return Ok(data);
         }
 
         [HttpPost("bulk")]
-        public async Task<ActionResult> CreateBulk(List<Bill> models)
+        public async Task<ActionResult> CreateBulk(List<BillRequestDTO> models)
         {
             return Ok(await _service.CreateBulk(models));
         }
 
         [HttpPut("{id}")]
-        public async Task<ActionResult> Update(int id, Bill model)
+        public async Task<ActionResult> Update(int id, BillRequestDTO model)
         {
             var result = await _service.Update(id, model);
 

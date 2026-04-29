@@ -1,9 +1,7 @@
-﻿using InvoiceProject.Data;
-using InvoiceProject.Models;
-using InvoiceProject.Services.Interfaces;
-using Microsoft.AspNetCore.Identity;
+﻿using Common.RequestDTO;
+using Common.ResponseDTO;
+using Interfaces.Services;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace InvoiceProject.Controllers
 {
@@ -41,16 +39,17 @@ namespace InvoiceProject.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> AddItems(Invoice item)
+        public async Task<IActionResult> AddItems(InvoiceRequestDTO item)
         {
             return Ok(await _service.Add(item));
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateItems(int id, Invoice item)
+        public async Task<IActionResult> UpdateItems(int id, InvoiceRequestDTO item)
         {
-            await _service.Update(id, item);
-            return Ok();
+            var result = await _service.Update(id, item);
+            if (result == null) return NotFound();
+            return Ok(result);
         }
 
         [HttpDelete("{id}")]

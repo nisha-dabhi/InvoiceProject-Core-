@@ -1,8 +1,7 @@
-﻿using InvoiceProject.Data;
-using InvoiceProject.Models;
-using InvoiceProject.Services.Interfaces;
+﻿using Common.RequestDTO;
+using Common.ResponseDTO;
+using Interfaces.Services;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace InvoiceProject.Controllers
 {
@@ -18,34 +17,28 @@ namespace InvoiceProject.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<InvoiceItem>>> GetAll()
+        public async Task<ActionResult<IEnumerable<InvoiceItemResponseDTO>>> GetAll()
         {
-            var data = await _service.GetAll();
-            return Ok(data);
+            return Ok(await _service.GetAll());
         }
 
         [HttpGet("{id}")]
         public async Task<IActionResult> GetByInvoiceId(int id)
         {
-            var data = await _service.GetByInvoiceId(id);
-            return Ok(data);
+            return Ok(await _service.GetByInvoiceId(id));
         }
 
         [HttpPost]
-        public async Task<ActionResult> Create(List<InvoiceItem> model)
+        public async Task<ActionResult> Create(List<InvoiceItemRequestDTO> model)
         {
-            var result = await _service.Create(model);
-            return Ok(result);
+            return Ok(await _service.Create(model));
         }
 
         [HttpPut("{id}")]
-        public async Task<ActionResult> Update(int id, InvoiceItem model)
+        public async Task<ActionResult> Update(int id, InvoiceItemRequestDTO model)
         {
             var result = await _service.Update(id, model);
-
-            if (result == null)
-                return BadRequest(); 
-
+            if (result == null) return BadRequest();
             return Ok(result);
         }
 
@@ -53,14 +46,10 @@ namespace InvoiceProject.Controllers
         public async Task<ActionResult> Delete(int id)
         {
             var result = await _service.Delete(id);
-
-            if (!result)
-                return NotFound();
-
+            if (!result) return NotFound();
             return Ok();
         }
     }
-        
 }
 
 //[Route("api/[controller]")]

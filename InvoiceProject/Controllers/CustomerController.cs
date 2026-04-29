@@ -1,6 +1,6 @@
-﻿using InvoiceProject.Data;
-using InvoiceProject.Models;
-using InvoiceProject.Services.Interfaces;
+﻿using Common.RequestDTO;
+using Database.Models;
+using Interfaces.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -32,14 +32,14 @@ namespace InvoiceProject.Controllers
         }
 
         [HttpPost]
-        public IActionResult AddCustomer(Customer customer)
+        public IActionResult AddCustomer(CustomerRequestDTO customer)
         {
             var result = _service.AddCustomer(customer);
             return Ok(result);
         }
 
         [HttpPut("{id}")]
-        public IActionResult UpdateCustomer(int id, Customer customer)
+        public IActionResult UpdateCustomer(int id, CustomerRequestDTO customer)
         {
             var result = _service.UpdateCustomer(id, customer);
             if (result == null) return NotFound();

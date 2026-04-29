@@ -1,8 +1,7 @@
-﻿using InvoiceProject.Data;
-using InvoiceProject.Models;
-using InvoiceProject.Services.Interfaces;
+﻿using Common.RequestDTO;
+using Common.ResponseDTO;
+using Interfaces.Services;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace InvoiceProject.Controllers
 {
@@ -32,18 +31,17 @@ namespace InvoiceProject.Controllers
         }
 
         [HttpPost]
-        public IActionResult AddProduct(Product product)
+        public IActionResult AddProduct(ProductRequestDTO product)
         {
             var result = _service.AddProduct(product);
             return Ok(result);
         }
 
         [HttpPut("{id}")]
-        public IActionResult UpdateProduct(int id, Product product)
+        public IActionResult UpdateProduct(int id, ProductRequestDTO product)
         {
             var result = _service.UpdateProduct(id, product);
             if (result == null) return NotFound();
-
             return Ok(result);
         }
 
@@ -51,9 +49,7 @@ namespace InvoiceProject.Controllers
         public IActionResult DetailById(int id)
         {
             var item = _service.GetById(id);
-            if (item == null)
-                return NotFound();
-
+            if (item == null) return NotFound();
             return Ok(item);
         }
 
@@ -62,7 +58,6 @@ namespace InvoiceProject.Controllers
         {
             var result = _service.DeleteProduct(id);
             if (!result) return NotFound();
-
             return Ok();
         }
     }

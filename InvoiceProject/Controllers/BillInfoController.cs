@@ -1,6 +1,6 @@
-﻿using InvoiceProject.Data;
-using InvoiceProject.Models;
-using InvoiceProject.Services.Interfaces;
+﻿using Common.RequestDTO;
+using Database.Models;
+using Interfaces.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -33,13 +33,13 @@ namespace InvoiceProject.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult> Create(BillInfo model)
+        public async Task<ActionResult> Create(BillInfoRequestDTO model)
         {
             return Ok(await _service.Create(model));
         }
 
         [HttpPut("{id}")]
-        public async Task<ActionResult> Update(int id, BillInfo model)
+        public async Task<ActionResult> Update(int id, BillInfoRequestDTO model)
         {
             var result = await _service.Update(id, model);
 

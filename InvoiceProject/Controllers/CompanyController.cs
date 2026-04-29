@@ -1,8 +1,8 @@
-﻿using InvoiceProject.Models;
-using InvoiceProject.Services.Interfaces;
+﻿using Common.RequestDTO;
+using Interfaces.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-
+                                        
 [Authorize]
 [ApiController]
 [Route("api/[controller]")]
@@ -52,7 +52,7 @@ public class CompanyController : ControllerBase
     }
 
     [HttpPut("my-company")]
-    public async Task<IActionResult> UpdateMyCompany(Company model)
+    public async Task<IActionResult> UpdateMyCompany(CompanyRequestDTO model)
     {
         var compId = User.FindFirst("CompId")?.Value;
 
